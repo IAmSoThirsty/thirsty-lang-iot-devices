@@ -1,0 +1,727 @@
+[
+  {
+    "schema": "FLS-1",
+    "id": "TL-IOTDEVICES-0001",
+    "repository": "IAmSoThirsty/thirsty-lang-iot-devices",
+    "owner": "Thirsty",
+    "title": "Runnable two-sensor smart-room demo",
+    "contract": "An isolated loopback service accepts fixture samples and reflects both in a local dashboard snapshot.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "4bc07c1a73086baf93ebaf99d53a5bf2d91d83e7",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/iot.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.IOT.DEMO",
+        "expected": "The live CLI opens two devices, commits and reads samples, checks old lease denial and observes the configured interval.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-IOTDEVICES-0002",
+    "repository": "IAmSoThirsty/thirsty-lang-iot-devices",
+    "owner": "Thirsty",
+    "title": "Bound device identity",
+    "contract": "Fixture credentials are unique and bound to a declared identity; no credential value is retained in a receipt.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "4bc07c1a73086baf93ebaf99d53a5bf2d91d83e7",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/iot.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.IOT.IDENTITY",
+        "expected": "A sensor-b credential cannot connect as sensor-a and no audit record or lease changes.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-IOTDEVICES-0003",
+    "repository": "IAmSoThirsty/thirsty-lang-iot-devices",
+    "owner": "Thirsty",
+    "title": "Typed sensor data and local retention",
+    "contract": "Store only typed, bounded readings in exact per-device sequence. Retain 256 latest readings per sensor.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "4bc07c1a73086baf93ebaf99d53a5bf2d91d83e7",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/iot.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.IOT.REPLAY-AND-SEQUENCE",
+        "expected": "A real reading commits once, its duplicate is refused, and the durable sequence remains correct.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-IOTDEVICES-0004",
+    "repository": "IAmSoThirsty/thirsty-lang-iot-devices",
+    "owner": "Thirsty",
+    "title": "Lease rotation and reconnect",
+    "contract": "Each successful login issues a per-device opaque lease; restart expires old leases without resetting the durable sequence.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "4bc07c1a73086baf93ebaf99d53a5bf2d91d83e7",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/iot.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.IOT.RESTART",
+        "expected": "A prior instance lease fails after restart; a fresh lease resumes at sequence two.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-IOTDEVICES-0005",
+    "repository": "IAmSoThirsty/thirsty-lang-iot-devices",
+    "owner": "Thirsty",
+    "title": "Operator-only fixture setting",
+    "contract": "Native role and revision checks guard the sampling interval stored by the host.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "4bc07c1a73086baf93ebaf99d53a5bf2d91d83e7",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/iot.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.IOT.CONFIG-AUTHORITY",
+        "expected": "A sensor cannot mutate configuration, the operator can, a stale revision is refused, and observer sees the change.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-IOTDEVICES-0006",
+    "repository": "IAmSoThirsty/thirsty-lang-iot-devices",
+    "owner": "Thirsty",
+    "title": "Input and transport validation",
+    "contract": "Reject malformed, duplicate-key, nonfinite or oversized wire inputs and invalid transport/identity combinations.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "4bc07c1a73086baf93ebaf99d53a5bf2d91d83e7",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/iot.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.IOT.WIRE-AND-TYPES",
+        "expected": "Malformed and oversized requests never touch audit or readings; a Boolean sequence is blocked by native code.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-IOTDEVICES-0007",
+    "repository": "IAmSoThirsty/thirsty-lang-iot-devices",
+    "owner": "Thirsty",
+    "title": "Local device-to-device read",
+    "contract": "Peer read is available only to an authorized paired fixture and its current lease.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "4bc07c1a73086baf93ebaf99d53a5bf2d91d83e7",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/iot.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.IOT.PEER-BOUNDARY",
+        "expected": "An observer and a sensor using its own identity as peer are refused; the demo verifies genuine paired peer data.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-IOTDEVICES-0008",
+    "repository": "IAmSoThirsty/thirsty-lang-iot-devices",
+    "owner": "Thirsty",
+    "title": "Durable audit and atomic effects",
+    "contract": "Append write proof before each approved effect and commit both in one transaction.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "4bc07c1a73086baf93ebaf99d53a5bf2d91d83e7",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/iot.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.IOT.AUDIT-ROLLBACK",
+        "expected": "Audit insertion failure blocks the reading; effect failure rolls back the pending audit row and sequence.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-IOTDEVICES-0009",
+    "repository": "IAmSoThirsty/thirsty-lang-iot-devices",
+    "owner": "Thirsty",
+    "title": "Governance fails closed",
+    "contract": "The actual published runtime enforces a deny-by-default TARL policy and host refuses unavailable runtime decisions.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "4bc07c1a73086baf93ebaf99d53a5bf2d91d83e7",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/iot.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.IOT.RUNTIME-DENIAL",
+        "expected": "An explicit changed policy denies guest response; connection leases and durable audit remain unchanged.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-IOTDEVICES-0010",
+    "repository": "IAmSoThirsty/thirsty-lang-iot-devices",
+    "owner": "Thirsty",
+    "title": "HAP-1 local host and monitor entry point",
+    "contract": "Register the adapter and emit scoped receipts; monitor current typed fixture readings.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "4bc07c1a73086baf93ebaf99d53a5bf2d91d83e7",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/iot.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.IOT.ENTRY-AND-REGISTRATION",
+        "expected": "Live CLI monitor and registration validate against the shared public contract and fixed identity list.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-IOTDEVICES-0011",
+    "repository": "IAmSoThirsty/thirsty-lang-iot-devices",
+    "owner": "Thirsty",
+    "title": "MQTT broker and device client",
+    "contract": "No MQTT transport or broker test is shipped; the reference instead uses documented loopback HTTP.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "4bc07c1a73086baf93ebaf99d53a5bf2d91d83e7",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/iot.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.IOT.MQTT",
+        "expected": "Leave this capability open until implemented and independently tested.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "unverified-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-IOTDEVICES-0012",
+    "repository": "IAmSoThirsty/thirsty-lang-iot-devices",
+    "owner": "Thirsty",
+    "title": "CoAP transport",
+    "contract": "No CoAP datagram client/service or adapter is shipped.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "4bc07c1a73086baf93ebaf99d53a5bf2d91d83e7",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/iot.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.IOT.COAP",
+        "expected": "Leave this capability open until implemented and independently tested.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "unverified-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-IOTDEVICES-0013",
+    "repository": "IAmSoThirsty/thirsty-lang-iot-devices",
+    "owner": "Thirsty",
+    "title": "Cloud provider adapters",
+    "contract": "No AWS IoT or Azure IoT mocks, credentials or provider integration are shipped.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "4bc07c1a73086baf93ebaf99d53a5bf2d91d83e7",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/iot.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.IOT.CLOUD",
+        "expected": "Leave this capability open until implemented and independently tested.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "unverified-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-IOTDEVICES-0014",
+    "repository": "IAmSoThirsty/thirsty-lang-iot-devices",
+    "owner": "Thirsty",
+    "title": "Physical device and cross-platform evidence",
+    "contract": "Simulated room sensors only; no hardware, actuator, device-to-device radio or non-Linux host is verified.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "4bc07c1a73086baf93ebaf99d53a5bf2d91d83e7",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/iot.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.IOT.HARDWARE",
+        "expected": "Leave this capability open until implemented and independently tested.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "unverified-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-IOTDEVICES-0015",
+    "repository": "IAmSoThirsty/thirsty-lang-iot-devices",
+    "owner": "Thirsty",
+    "title": "Streaming monitor and production operation",
+    "contract": "Fresh local snapshots are implemented, but streaming/alerts, production deployment, endpoint TLS, scalable tenancy and audit retention have no release evidence.",
+    "source_refs": [
+      {
+        "kind": "docs",
+        "ref": "4bc07c1a73086baf93ebaf99d53a5bf2d91d83e7",
+        "locator": "README.md"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "contracts/iot.md"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.IOT.STREAMING",
+        "expected": "Leave this capability open until implemented and independently tested.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "unverified-implementation",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  }
+]

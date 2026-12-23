@@ -1,0 +1,36 @@
+Run profile: linux-clean-install
+Host: Linux x86_64 / Python 3.12.16
+Candidate distribution: tl-iot-simulator 0.1.0
+Release wheel SHA-256: 6baa99ed532b70e09182b55face8d7846a7212baf2d4d28d18fa7c5355d0bad0
+Source release revision: 980cd7b38e96d607b7a4a3f8846957814abf1daf
+C1 freeze SHA-256: d8fe4cc6fc1d5f28ff64a1b627b9c2d03ea21f7d89a59e58053c11aa508e0c55
+
+Integration checks:
+PASS PROD.IOT.DEMO
+PASS PROD.IOT.IDENTITY
+PASS PROD.IOT.REPLAY-AND-SEQUENCE
+PASS PROD.IOT.RESTART
+PASS PROD.IOT.CONFIG-AUTHORITY
+PASS PROD.IOT.WIRE-AND-TYPES
+PASS PROD.IOT.PEER-BOUNDARY
+PASS PROD.IOT.AUDIT-ROLLBACK
+PASS PROD.IOT.RUNTIME-DENIAL
+PASS PROD.IOT.ENTRY-AND-REGISTRATION
+10/10 passed
+
+Fresh install: pip check and installed entry point --help passed.
+Candidate wheel SHA-256: a9462dd1a27e8da1c8523e2c80c9ccc6a4b930ccc80e4fd46ca8c50da34790ac
+
+Verified file SHA-256:
+c9a59b1cbda73034599130d672187403bbf5a8fd7e166aebc4ec9886a42faf89  contracts/host-adapter.schema.json
+6ff1925a2f0de855ab7a5b55da321d61cca7d0c11691529708c4ec34267cd22f  contracts/iot.md
+cb89dc8d8140634411676b48d3905b21b7b570f16ab912288d97e3dcd86a406e  pyproject.toml
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  src/tl_iot/__init__.py
+3482c2f82b813f918c8eab98b1d80e24bbfa4dc5f48bbcd87bf78d2cd41a9888  src/tl_iot/cli.py
+a43fa931bb6a7550fb78d0e5b5f77ecc95f65dce66efec91c63596a317ed80ad  src/tl_iot/device.tarl
+4959738c5485c32ad8694b96998e80d44d122f939614e17b490a76a7668ae2a3  src/tl_iot/device.thirsty
+d03926bd6ebaf171118a22690eaf5f4b6837b3c3613775baa870eb807a5c439a  src/tl_iot/service.py
+af3c91aa5d8006f03bf051e3ea9ce065d730aab4daaf63daa894b380d9158cca  tests/verify.py
+
+Scope: real local loopback HTTP with a SQLite fixture and synthetic room-sensor clients.
+No physical devices, actuators, external targets, MQTT/CoAP brokers or cloud integrations were tested.

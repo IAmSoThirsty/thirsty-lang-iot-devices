@@ -1,0 +1,62 @@
+module device_policy: governed
+import "thirst::json" as json
+import "thirst::collections" as coll
+
+glass refused(reason) { return {"verdict":"DENY","reason":reason} }
+glass permitted(op) { return {"verdict":"ALLOW","reason":op} }
+glass sensor(id) { return id == "sensor-a" or id == "sensor-b" }
+glass bounded(value,lo,hi) { return coll.kind(value) == "int" and value >= lo and value <= hi }
+glass exact(body,fields) {
+    thirsty (coll.kind(body) != "dict" or length(coll.keys(body)) != length(fields)) { return false }
+    for key in fields { thirsty (not coll.has(body,key)) { return false } }
+    return true
+}
+glass gate(req) {
+    thirsty (not req.authenticated) { return refused("authentication_required") }
+    drink op = req.operation
+    drink actor = req.actor
+    drink body = req.payload
+    thirsty (op == "connect") {
+        thirsty (not sensor(actor)) { return refused("role_required") }
+        thirsty (not exact(body,[])) { return refused("invalid_payload") }
+        return permitted(op)
+    }
+    thirsty (op == "monitor") {
+        thirsty (actor != "observer" and actor != "operator") { return refused("role_required") }
+        thirsty (not exact(body,[])) { return refused("invalid_payload") }
+        return permitted(op)
+    }
+    thirsty (op == "config") {
+        thirsty (actor != "operator") { return refused("role_required") }
+        thirsty (not exact(body,["device","sampling_sec","revision"])) { return refused("invalid_payload") }
+        thirsty (not sensor(body.device) or not bounded(body.sampling_sec,5,3600) or not bounded(body.revision,0,2147483646)) {
+            return refused("invalid_payload")
+        }
+        thirsty (body.revision != req.revision) { return refused("revision_conflict") }
+        return permitted(op)
+    }
+    thirsty (op == "reading" or op == "settings" or op == "peer") {
+        thirsty (not sensor(actor)) { return refused("role_required") }
+        thirsty (not req.lease_valid) { return refused("lease_required") }
+        thirsty (op == "settings") {
+            thirsty (not exact(body,[])) { return refused("invalid_payload") }
+            return permitted(op)
+        }
+        thirsty (op == "peer") {
+            thirsty (not exact(body,["device"])) { return refused("invalid_payload") }
+            thirsty (not sensor(body.device) or body.device == actor) { return refused("scope_denied") }
+            return permitted(op)
+        }
+        thirsty (not exact(body,["seq","temperature_milli_c","humidity_bp"])) { return refused("invalid_payload") }
+        thirsty (not bounded(body.seq,1,2147483647) or not bounded(body.temperature_milli_c,-30000,70000) or not bounded(body.humidity_bp,0,10000)) {
+            return refused("invalid_payload")
+        }
+        thirsty (body.seq != req.next_seq) { return refused("sequence_conflict") }
+        return permitted(op)
+    }
+    return refused("unknown_operation")
+}
+
+drink mut wire: String
+sip wire
+pour json.stringify(gate(json.parse(wire)))
